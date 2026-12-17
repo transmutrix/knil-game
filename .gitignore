@@ -1,0 +1,8 @@
+
+# -- operating system files -------------------------------
+# Note: These are a macOS-specific thing.
+.DS_Store
+
+# -- editor files -----------------------------------------
+# Note: Some editors leave these behind during editing.
+~*.*
