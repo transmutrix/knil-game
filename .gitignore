@@ -6,3 +6,6 @@
 # -- editor files -----------------------------------------
 # Note: Some editors leave these behind during editing.
 ~*.*
+
+# -- my scratch files -------------------------------------
+local/

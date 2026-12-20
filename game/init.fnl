@@ -13,14 +13,20 @@
 (local repl (require :lib.repl))
 (local fennel (require :lib.fennel))
 
-(local g-repl {:view fennel.view})
-
-; TODO: figure out how to expose g-repl
+; This table holds stuff we want to expose to the REPL as
+; globals. That is, in the REPL we could say `(view test)`.
+; Try `(view love.graphics)` in the REPL to see a printout
+; of all the functions inside love.graphics, for example.
+(local repl-env {
+  : fennel
+  :view fennel.view
+  :test 42 })
 
 ; LÖVE runs this function once at startup. We can use it for
 ; one-time setup work.
 (fn love.load []
-  (repl.start))
+  ; Give our extra context to the REPL.
+  (repl.start repl-env))
 
 ; Map t onto full turns, then map those onto [0, 1].
 (fn sin01 [t]

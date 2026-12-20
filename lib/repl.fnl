@@ -63,7 +63,10 @@
 ; the main thread intentionally, because we want the user's
 ; REPL commands to run there, with the full context of the
 ; game. Whew!
-(fn start []
+;
+; Pass a table for `?extras` to expose extra values as
+; globals inside the REPL.
+(fn start [?extras]
   (let [code (love.filesystem.read "lib/repl.fnl")
         luac (if code
                  (love.filesystem.newFileData
@@ -77,6 +80,16 @@
         ; we fix this issue in a backwards-compatible way.
         coro (coroutine.create (partial fennel.repl))
         options {
+          ; Take any extras we supply, but fall back to _G.
+          :env (setmetatable (or ?extras {}) {:__index _G})
+          ; Note: Without this, Fennel would build its own
+          ; list of allowed globals from the keys in
+          ; `?extras`, and it would _ignore_ the stuff in
+          ; `__index`, meaning it would _hide_ all the stuff
+          ; in _G from the REPL. That is, `print` and `love`
+          ; would be inaccessible unless `?extras` exposed
+          ; them explicitly.
+          :allowedGlobals false
           :readChunk (fn [{: stack-size}]
                       (io-channel:push [:read (< 0 stack-size)])
                       (coroutine.yield))
