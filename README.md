@@ -22,6 +22,29 @@ game from a shell with `love --console knil-game`.
 For more detailed help, please [read the book](https://legend-of-knil.com).
 
 
+## REPL
+
+A minimalist Fennel REPL is exposed to stdout. You can use
+it to explore the running game's state, print things, and
+run code.
+
+```fennel
+# pretty-print something
+(g-repl.view {:x 1 :y 2})
+```
+
+You can expose new things to the REPL by storing them in a
+global variable, like this:
+
+```fennel
+(global g-foo "value")
+```
+
+However, there is already a global table called `g-repl`
+where you can put things to access them without polluting
+the global environment.
+
+
 ## Git Tags
 
 Each chapter of the book is associated with a git tag on

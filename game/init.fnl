@@ -6,6 +6,21 @@
 ; All of the code in here will be replaced in the following
 ; chapters, as we turn this small animation into the
 ; foundation of our game.
+;
+; We've now added a simple REPL to our setup, where we can
+; interact with the running game.
+
+(local repl (require :lib.repl))
+(local fennel (require :lib.fennel))
+
+(local g-repl {:view fennel.view})
+
+; TODO: figure out how to expose g-repl
+
+; LÖVE runs this function once at startup. We can use it for
+; one-time setup work.
+(fn love.load []
+  (repl.start))
 
 ; Map t onto full turns, then map those onto [0, 1].
 (fn sin01 [t]
