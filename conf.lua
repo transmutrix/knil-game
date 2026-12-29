@@ -2,7 +2,7 @@
 --   https://love2d.org/wiki/Config_Files
 
 love.conf = function(t)
-  t.title = "Legend of Knil - ch-03"
+  t.title = "Legend of Knil - ch-04"
   t.identity = "com.transmutrix.knil"
 
   t.gammacorrect = true

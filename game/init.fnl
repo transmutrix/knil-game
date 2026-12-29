@@ -31,5 +31,3 @@
 
 ; Load our spiraling shapes example.
 (require :game.example)
-
-; (print "test")

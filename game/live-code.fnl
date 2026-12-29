@@ -1,28 +1,16 @@
-; Our setup for watching and reloading Fennel modules
+; Our setup for watching and reloading Fennel modules.
+
+(local fennel (require :lib.fennel))
+(local loader (require :lib.fennel_load))
+(local lume (require :lib.lume))
 
 ; A list of any modules we _don't_ want to be hotswapped
 ; if they should change on disk. In our case, this will
 ; be the "state" module.
 (local exclude {:game.state true })
 
-; Load lume for its `hotswap` function.
-(local fennel (require :lib.fennel))
-(local lume (require :lib.lume))
-
-(local modtimes {})
+; We'll store any buils errors so they can be displayed.
 (local errors {})
-
-; Build the path for a normal fennel module.
-; NOTE: This currently _only_ supports reloading .fnl files!
-(fn module-path [name]
-  (.. (name:gsub "%." "/") ".fnl"))
-
-; Build a dictionary of all the names we're tracking.
-(fn watched-names []
-  (local names {})
-  (each [name _ (pairs package.loaded)] (tset names name true))
-  (each [name _ (pairs fennel.macro-loaded)] (tset names name true))
-  names)
 
 ; Try to reload a module and hotswap it in.
 (fn reload-module! [name]
@@ -31,6 +19,7 @@
   (local old-macro-module (. macro-loaded name))
   ; Macros: Force future macro imports of `name` to recompile it.
   (tset macro-loaded name nil)
+  ; Clear errors for a module before we try reloading it.
   (tset errors name nil)
   ; If the module was already loaded, swap it.
   (when (. package.loaded name)
@@ -48,31 +37,14 @@
 ; Go down the list of all the modules and see if they've
 ; been modified.
 (fn watch-and-hotswap! []
-  ; Go through all the modules we're watching.
-  (each [name _ (pairs (watched-names))]
-    (when (and (= :string (type name))
-               (not (. exclude name)))
-      ; Get metadata for the file.
-      (var info (love.filesystem.getInfo (module-path name)))
-      ; If we didn't get it, see if it's actually a
-      ; directory with an `init` beneath it.
-      (when (not info)
-        (let [init-path (module-path (.. name ".init"))]
-         (set info (love.filesystem.getInfo init-path))))
-      ; If we actually got the metadata, compare modtimes.
-      (when info
-        (local known (. modtimes name))
-        (if (not known)
-              (tset modtimes name info.modtime)
-            (> info.modtime known)
-            (do
-              (tset modtimes name info.modtime)
-              (reload-module! name)))))))
+  (each [name known (pairs loader.loaded)]
+   (let [info (love.filesystem.getInfo known.path)]
+    (when (and info (> info.modtime known.modtime))
+     (reload-module! name)))))
 
 ; Grab any errors so they can be displayed somewhere.
 (fn get-error-message []
-  (let [messages (icollect [k v (pairs errors)]
-                  (.. k ":\n" v))]
+  (let [messages (icollect [k v (pairs errors)] (.. k ":\n" v))]
   (table.sort messages)
   (table.concat messages "\n")))
 
