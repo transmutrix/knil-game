@@ -15,7 +15,7 @@ end
 -- searcher.
 local fennel = require("lib/fennel")
 
--- Replace debug functions with their fennel equivelents.
+-- Replace debug functions with their fennel equivalents.
 debug.getInfo = fennel.getInfo
 debug.traceback = fennel.traceback
 
