@@ -48,4 +48,5 @@ chapter.
 ## Vendored Libraries
 
 - fennel (1.6.1) ([site](https://fennel-lang.org))
+- lume (2.3.0) ([repo](https://github.com/rxi/lume))
 
