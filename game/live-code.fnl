@@ -43,7 +43,7 @@
      (reload-module! name)))))
 
 ; Grab any errors so they can be displayed somewhere.
-(fn get-error-message []
+(fn get-errors []
   (let [messages (icollect [k v (pairs errors)] (.. k ":\n" v))]
   (table.sort messages)
   (table.concat messages "\n")))
@@ -51,4 +51,4 @@
 ; Export our user-facing functions.
 {: reload-module!
  : watch-and-hotswap!
- : get-error-message}
+ : get-errors}

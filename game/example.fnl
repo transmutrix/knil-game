@@ -14,7 +14,7 @@
      (table.insert (* size (math.cos t))))))))
 
 ; Love's drawing callback, called once per frame.
-(fn love.draw []
+(fn draw []
   ; set up a few variables
   (let [t (* (- (love.timer.getTime) 1) 0.25)
         rings 128
@@ -39,3 +39,6 @@
         (love.graphics.scale 1.05 1.05)
         (love.graphics.rotate (* spiral t2))
         (love.graphics.polygon :line (unpack shape))))))
+
+; Module exports
+{: draw}
