@@ -37,6 +37,22 @@ You can expose new things to the REPL by adding them to the
 environment extras passed in when it is created.
 
 
+## Live Coding
+
+In a debug build, this game supports live coding. When
+you modify one of the Fennel files on disk, it will be
+reloaded after a moment if live-code is enabled.
+
+Programming in this environment therefore requires some
+consideration -- any one-time startup you do at file scope
+in a module will be re-done every time that module is
+reloaded.
+
+If you want some information to persist across reloads of
+the module, store it in the `state` module, which is just a
+big table of state for the entire game.
+
+
 ## Git Tags
 
 Each chapter of the book is associated with a git tag on
