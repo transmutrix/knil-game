@@ -73,5 +73,6 @@ end
 table.insert(package.loaders or package.searchers, make_searcher(_G))
 table.insert(fennel["macro-searchers"], make_searcher("_COMPILER"))
 
--- Give back our info helper.
+-- Give back our loaded modules table.
+-- Live coding will use it.
 return { loaded = loaded }
