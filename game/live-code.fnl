@@ -9,7 +9,7 @@
 ; be the "state" module.
 (local exclude {:game.state true })
 
-; We'll store any buils errors so they can be displayed.
+; We'll store any build errors so they can be displayed.
 (local errors {})
 
 ; Try to reload a module and hotswap it in.

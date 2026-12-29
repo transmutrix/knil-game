@@ -29,7 +29,7 @@ it to explore the running game's state, print things, and
 run code.
 
 ```fennel
-# pretty-print a table
+; pretty-print a table
 (view {:x 1 :y 2})
 ```
 
