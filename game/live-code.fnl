@@ -44,7 +44,7 @@
 
 ; Grab any errors so they can be displayed somewhere.
 (fn get-errors []
-  (let [messages (icollect [k v (pairs errors)] (.. k ":\n" v))]
+  (let [messages (icollect [k v (pairs errors)] v)]
   (table.sort messages)
   (table.concat messages "\n")))
 

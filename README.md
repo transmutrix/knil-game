@@ -22,6 +22,14 @@ game from a shell with `love --console knil-game`.
 For more detailed help, please [read the book](https://legend-of-knil.com).
 
 
+## Git Tags
+
+Each chapter of the book is associated with a git tag on
+this repo. This is to make it easy to view or diff a
+snapshot of the codebase that corresponds with a given
+chapter.
+
+
 ## REPL
 
 A minimalist Fennel REPL is exposed to stdout. You can use
@@ -53,16 +61,20 @@ the module, store it in the `state` module, which is just a
 big table of state for the entire game.
 
 
-## Git Tags
+## Architecture
 
-Each chapter of the book is associated with a git tag on
-this repo. This is to make it easy to view or diff a
-snapshot of the codebase that corresponds with a given
-chapter.
+Most game code lives in _systems_ (see: [game/systems/](/game/systems/)).
+To include a system in the game, add it to the top level
+systems list in [game/systems/init.fnl](/game/systems/init.fnl).
+
+Each system exposes certain functions to be called to handle
+different events, such as `sys-draw` or `sys-keypressed`.
+These can be called on loaded systems using
+`(systems.call :sys-do-something ...)`. If a system does not
+have a given function, then it is not called.
 
 
 ## Vendored Libraries
 
 - fennel (1.6.1) ([site](https://fennel-lang.org))
 - lume (2.3.0) ([repo](https://github.com/rxi/lume))
-

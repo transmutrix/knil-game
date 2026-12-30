@@ -1,4 +1,5 @@
-; Our spiraling shapes example from earlier chapters.
+; Our spiraling shapes example from earlier chapters, now
+; turned into a system.
 
 ; Map t onto full turns, then map those onto [0, 1].
 (fn sin01 [t]
@@ -14,7 +15,7 @@
      (table.insert (* size (math.cos t))))))))
 
 ; Love's drawing callback, called once per frame.
-(fn draw []
+(fn sys-draw []
   ; set up a few variables
   (let [t (* (- (love.timer.getTime) 1) 0.25)
         rings 128
@@ -40,5 +41,5 @@
         (love.graphics.rotate (* spiral t2))
         (love.graphics.polygon :line (unpack shape))))))
 
-; Module exports
-{: draw}
+; -- Module Exports ---------------------------------------
+{: sys-draw}
