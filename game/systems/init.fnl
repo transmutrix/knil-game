@@ -6,12 +6,10 @@
 ; An ordered list of all the systems in the entire game.
 ; Systems are loaded and called in this order.
 (local system-names [
-
   :game.systems.example
-
   ])
-; ---------------------------------------------------------
 
+; ---------------------------------------------------------
 ; Debug systems are only loaded if we launched in debug mode.
 (when cfg.debug
   (table.insert system-names :game.systems.debug-errors)
