@@ -6,18 +6,21 @@
 ; An ordered list of all the systems in the entire game.
 ; Systems are loaded and called in this order.
 (local system-names [
+  :game.systems.base.gc
   :game.systems.example
   ])
 
 ; ---------------------------------------------------------
 ; Debug systems are only loaded if we launched in debug mode.
 (when cfg.debug
-  (table.insert system-names :game.systems.debug-errors)
-  (table.insert system-names :game.systems.debug-keys)
-  (table.insert system-names :game.systems.debug-live-code))
+  (table.insert system-names :game.systems.debug.live-code)
+  (table.insert system-names :game.systems.debug.hotkeys)
+  (table.insert system-names :game.systems.debug.overlay)
+  (table.insert system-names :game.systems.debug.errors))
 
 ; Load all the systems into an array.
 (local systems (icollect [_ name (ipairs system-names)] (require name)))
+(print (string.format "[systems] loaded %i systems." (length systems)))
 
 ; We'll store any runtime errors so they can be displayed.
 (local errors {})
