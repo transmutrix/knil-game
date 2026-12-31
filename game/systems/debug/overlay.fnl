@@ -3,9 +3,8 @@
 
 (local cfg (require :game.config))
 
-
-; Start out turned on in a debug build.
-(var enabled cfg.debug)
+; Start out visible in a debug build.
+(var visible cfg.debug)
 
 ; Stats and other stuff, populated by other systems.
 (local top-row-items [])
@@ -19,14 +18,14 @@
 ; Press "F3" to toggle the overlay on and off.
 (fn sys-keypressed [key scancode repeat?]
  (when (= :f3 key)
-  (set enabled (not enabled))
-  (print (if enabled
+  (set visible (not visible))
+  (print (if visible
              "[overlay] turned on"
              "[overlay] turned off"))))
 
 ; Draw all the stats we've been given.
 (fn sys-debug-draw []
- (when enabled
+ (when visible
   ; Draw a black bar across the top of the window.
   (love.graphics.setColor 0 0 0 0.7)
   (love.graphics.rectangle :fill 0 0 (love.graphics.getWidth) 24)
@@ -41,7 +40,6 @@
      (set x (+ x width 20)))))
   ; Clear out data for next frame.
   (clear-array! top-row-items)))
-
 
 ; -- Module Exports ---------------------------------------
 {: sys-keypressed
