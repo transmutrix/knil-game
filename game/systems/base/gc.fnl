@@ -6,7 +6,9 @@
 (collectgarbage :stop)
 
 ; How much memory was recovered last time we ran the gc?
+(var runs 0)
 (var last-collected 0)
+(var cycle-finished-at 0)
 
 ; How much memory is the Lua VM using right now?
 (fn get-memory-usage []
@@ -21,7 +23,9 @@
 (fn sys-update []
  (let [usage-before (get-memory-usage)]
   ; Do one bounded step of garbage collection.
-  (collectgarbage :step cfg.gc-step-size)
+  (set runs (+ 1 runs))
+  (let [cycle-finished (collectgarbage :step cfg.gc-step-size)]
+   (when cycle-finished (set cycle-finished-at runs)))
   (set last-collected (- usage-before (get-memory-usage)))))
 
 ; Draw stats using the overlay system.
@@ -34,7 +38,9 @@
        flux-percent (* 100 (/ flux (+ used flux)))]
   (overlay.add-top-row (string.format "memory: %5.2f MB" used))
   (overlay.add-top-row (string.format "collected: %5.4f MB (%.1f%%)"
-                        flux flux-percent)))))
+                        flux flux-percent))
+  (overlay.add-top-row (string.format "gc finished? %s"
+                        (if (= cycle-finished-at runs) "yes" "no"))))))
 
 
 ; -- Module Exports ---------------------------------------
